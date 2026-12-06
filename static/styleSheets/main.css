@@ -1,0 +1,152 @@
+/*
+    Author: Izabella fonseca
+    Date: 11/18/2024
+*/
+
+#logo {
+    width: 300px;
+    margin-bottom: -60px;
+}
+
+header {
+    width: auto;
+    color: #7a3b1964;    
+    text-align: center;
+    padding: 20px;
+    padding-top: 1em;
+    padding-bottom: 0em;
+    margin: 0;
+    background: #d4e5ee4b;
+}
+
+main {
+    background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
+}
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background: linear-gradient(to bottom, #f5e8ec, #d4e5ee);
+    padding: 20px;
+    color: #333;
+}
+
+a {
+    color: #a8916a;
+    text-decoration: none;
+    font-size: large;
+    font-weight: bold;
+    display: inline;
+    padding: 10px;
+    text-shadow: 1px 1px 3px #c9be2080;
+}
+
+h2, p {
+    text-align: center;
+}
+
+footer {
+    padding-top: 15px;
+    color: #94602bcf;
+}
+
+footer address {
+    text-align: right;
+}
+
+footer a {
+    text-decoration: underline;
+    font-size: 15px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #87999859;
+    padding: 15px 20px;
+    border-bottom: 2px solid #ffe5f1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-item {
+    position: relative;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    color: #aec294;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease;
+    
+}
+
+.nav-item:hover {
+    color: #ffe5f1;
+}
+
+/* Logout button styled like the nav links */
+form.nav-item {
+    display: inline-block;
+}
+
+form.nav-item button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-family: inherit;
+
+    font-weight: bold;
+
+    text-shadow: inherit;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+form.nav-item:hover button,
+form.nav-item button:focus {
+    color: #bb4420;           /* same hover color as .nav-item:hover */
+}
+
+.hover-box {
+    display: none; 
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    color: #a27da5;
+    font-size: 0.9rem;
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.nav-item:hover .hover-box {
+    display: block;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+@media (max-width: 40em) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .nav-item {
+        margin: 10px 0;
+    }
+
+    form {
+        padding: 20px;
+    }
+    form input, form textarea, form select {
+        font-size: 1rem;
+    }
+}

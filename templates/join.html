@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+    Author: Izabella fonseca
+    Date: 11/18/2024
+-->
+<html lang="en">
+
+<head>
+    <title>Join Us</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/join.css') }}">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="nav-item">
+                Home
+                <span class="hover-box">🏠 Welcome!</span>
+            </a>
+            <a href="{{ url_for('about') }}" class="nav-item">
+                About Us
+                <span class="hover-box">💡 Learn More!</span>
+            </a>
+            <a href="{{ url_for('contact') }}" class="nav-item">
+                Contact Us
+                <span class="hover-box">📞 Reach Out!</span>
+            </a>
+            {% if not session.get('user_id') %}
+                <a href="{{ url_for('join') }}" class="nav-item">
+                    Join Us
+                    <span class="hover-box">🤝 Join Now!</span>
+                </a>
+            {% endif %}
+            <a href="{{ url_for('anime') }}" class="nav-item">
+                Animes
+                <span class="hover-box">🔎 Find Anime!</span>
+            </a>
+
+            <div class="nav-auth">
+                {% if session.get('user_id') %}
+                    <form method="POST" action="{{ url_for('logout') }}" class="nav-item">
+                        <button type="submit">Log out</button>
+                        <span class="hover-box">👋 See you soon!</span>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-item">
+                        Sign In
+                        <span class="hover-box">🔑 Welcome back!</span>
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+            <br>
+        <img id="logo" src="static/images/thumbnail_image0.png" alt="Crown Coffee Logo">
+        <div class="hero">
+            <h1>Join Anime Hub</h1>                
+            <h2>Want to be part of the family?</h2>
+            <p>Joining our group is entirely free—no charge! Become part of a 
+                growing community where we share our love for anime and connect 
+                with like-minded fans. Fill out the form below to officially join 
+                the Anime Hub community.</p>
+        </div>
+    </header>
+
+    <main>
+                <div class="form-group">
+
+            <form action="{{ url_for('join') }}" method="POST">
+
+                <h2>Sign Up</h2>
+
+                <p>Become a member of Anime Hub!</p>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       maxlength="15"
+                       required>
+
+                <label for="email">Email</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       maxlength="45"
+                       required>
+
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password">
+                       <!-- minlength="8" -->
+                       <!-- required> -->
+
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password"
+                       id="confirm_password"
+                       name="confirm_password">
+                       <!-- minlength="8"
+                       required> -->
+
+                <br><br>
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p>Already have an account?
+                <a href="{{ url_for('login') }}">Sign In</a>
+            </p>
+
+        </div>
+
+            <iframe class="gif-container" src="https://giphy.com/embed/0UHcgFys9CBSGF1WSx" 
+            allowFullScreen></iframe><a href="https://giphy.com/gifs/chipi-chippi-0UHcgFys9CBSGF1WSx"></a>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Anime Hub. All rights reserved.</p>
+        <address>
+            <p>Created by: <a href="mailto:ifonseca@madisoncollege.edu">Izabella Fonseca</a></p>
+        </address>
+    </footer>
+
+</body>
+
+</html>

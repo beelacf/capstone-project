@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/about.css') }}">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="nav-item">
+                Home
+                <span class="hover-box">🏠 Welcome!</span>
+            </a>
+            <a href="{{ url_for('about') }}" class="nav-item">
+                About Us
+                <span class="hover-box">💡 Learn More!</span>
+            </a>
+            <a href="{{ url_for('join') }}" class="nav-item">
+                Join Us
+                <span class="hover-box">🤝 Join Now!</span>
+            </a>
+            <a href="{{ url_for('anime') }}" class="nav-item">
+                Animes
+                <span class="hover-box">🔎 Find Anime!</span>
+            </a>
+            {% if session.get('user_id') %}
+                <form method="POST" action="{{ url_for('logout') }}" class="nav-item">
+                    <button type="submit">Log out</button>
+                    <span class="hover-box">👋 See you soon!</span>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="nav-item">
+                    Sign In
+                    <span class="hover-box">🔑 Welcome back!</span>
+                </a>
+                <a href="{{ url_for('join') }}" class="nav-item">
+                    Join Us
+                    <span class="hover-box">🤝 Join Now!</span>
+                </a>
+            {% endif %}
+        </nav>
+        <img id="logo" src="static/images/thumbnail_image0.png" alt="Anime Hub Logo">
+        <div class="hero">
+            <h1>About Anime Hub</h1>
+            <p>Your hub for all things anime, built by fans for fans!</p>
+            <br>
+        </div>
+    </header>
+
+    <main>
+        <section class="community-section">
+            <h2>Our Community</h2>
+            <p>
+                Anime Hub is more than a website; it's a vibrant community of anime enthusiasts, creators, and fans who come together to share their passion.
+            </p>
+            <div class="community-container">
+                <div class="community-member">
+                    <img src="static/images/anime-expo.jpg" alt="Community Event 1">
+                    <h3>Anime Expo</h3>
+                    <p>One of the largest anime gatherings, bringing fans and creators together to celebrate anime culture.</p>
+                </div>
+                <div class="community-member">
+                    <img src="static/images/cosplay.jpg" alt="Community Event 2">
+                    <h3>Cosplay Contest</h3>
+                    <p>A showcase of creativity and passion, featuring some of the best cosplayers in the community.</p>
+                </div>
+                <div class="community-member">
+                    <img src="static/images/disney-fett-cosplay-660x400.jpg" alt="Community Event 3">
+                    <h3>Fan Meet-Up</h3>
+                    <p>A fun event where fans connect, share their love for anime, and build lasting friendships.</p>
+                </div>
+            </div>
+        </section>        
+
+        <section class="team-section">
+            <h2>Meet the Team</h2>
+            <p>
+                Behind Anime Hub is a group of dedicated anime lovers who work hard to bring this platform to life. Meet the faces behind the magic:
+            </p>
+            <div class="team-container">
+                <div class="team-member">
+                    <img src="static/images/alice-synthesis.webp" alt="Team Member 1">
+                    <h3>Zaberou</h3>
+                    <p>Founder & Visionary</p>
+                    <p>
+                        Zab is the heart and soul of Anime Hub. With her deep love for storytelling and community-building, she ensures the platform grows and thrives.
+                    </p>
+                </div>
+
+                <div class="team-member">
+                    <img src="static/images/gabs.webp" alt="Team Member 2">
+                    <h3>Gabsz</h3>
+                    <p>Creative Director</p>
+                    <p>
+                        Gabsz brings artistic flair to Anime Hub. From designing visuals to curating content, he ensures every visitor feels immersed in the anime world.
+                    </p>
+                </div>
+
+                <div class="team-member">
+                    <img src="static/images/rikyu.webp" alt="Team Member 3">
+                    <h3>IzzypewpeU</h3>
+                    <p>Community Manager</p>
+                    <p>
+                        Izzy is the voice of the community. She organizes events, moderates discussions, and ensures everyone feels welcome at Anime Hub.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Anime Hub. All rights reserved.</p>
+        <address>
+            <p>Created by: <a href="mailto:ifonseca@madisoncollege.edu">Izabella Fonseca</a></p>
+        </address>
+    </footer>
+</body>
+
+</html>

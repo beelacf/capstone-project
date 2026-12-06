@@ -1,0 +1,209 @@
+/*
+    Author: Izabella fonseca
+    Date: 11/18/2024
+*/
+
+main {
+    background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
+    color: #333;
+    font-family: sans-serif;
+    padding-bottom: 10px;
+}
+
+#logo {
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hero {
+    text-align: center;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    color: #c82e6492;
+}
+
+.anime-heading {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #c82e6492;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.anime-description {
+    text-align: center;
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.featured-events {
+    text-align: center;
+    background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 800px;
+    overflow: hidden;
+}
+
+.featured-events h2 {
+    color: #bb2ec8;
+    margin-bottom: 20px;
+}
+
+
+.event-slider {
+    display: flex;
+    gap: 20px;
+    animation: slide 15s linear infinite;
+    width: fit-content; 
+}
+
+.event-card {
+    flex: 0 0 auto;
+    width: 250px;
+    background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.event-card h3 {
+    color: #693012;
+    margin-bottom: 5px;
+}
+
+.event-card p {
+    font-size: 0.9rem;
+    color: #333;
+    margin: 5px 0;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.event-slider {
+    animation: slide 20s linear infinite;
+}
+
+.event-slider:hover {
+    animation-play-state: paused;
+}
+
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.anime-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 400px;
+    box-sizing: border-box;
+    border: 1px solid #d4a373;
+    border-radius: 10px;
+    padding: 15px;
+    background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.anime-card:hover {
+    transform: scale(1.05);
+}
+
+.anime-card img {
+    flex-shrink: 0;
+    width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.anime-card h3 {
+    min-height: 42px;
+    font-size: 1.1rem;
+    color: #bb2ec8;
+    margin: 5px 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+.rating {
+    font-size: 0.9rem;
+    color: #693012;
+    margin-bottom: 15px;
+}
+
+.review {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    max-height: 220px;
+    width: 100%;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    color: #333;
+    margin-top: 10px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+button.see-more {
+    margin-top: auto;
+    background: #bb2ec8;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+button.see-more:hover {
+    background: #8a1f94;
+}
+
+#back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #bb2ec8;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease;
+}
+
+#back-to-top:hover {
+    background: #8a1f94;
+}
+
+footer {
+    clear: both;
+}
+

@@ -1,0 +1,92 @@
+/*
+    Author: Izabella fonseca
+    Date: 11/18/2024
+*/
+
+header {
+    margin: 0;
+    padding: 0;
+    color: #39267267;
+}
+
+.hero {
+    text-align: center;
+    text-shadow: 1px 1px 3px #49d68d80;
+}
+
+nav {
+    text-decoration: none;
+}
+
+form {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 50px;
+    background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
+    box-shadow: 4px 4px 8px #0000001a, -4px -4px 8px #be9b9bcc;
+    border-radius: 15px;
+    text-align: left;
+    padding-right: 75px;
+}
+
+form h2 {
+    font-size: 1.8rem;
+    margin: 20px;
+    color: #39267267;
+    text-shadow: 1px 1px 3px #49d68d80;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #f0f0f0;
+    box-shadow: inset 2px 2px 4px #0000001a, inset -2px -2px 4px #ffffffb3;
+    font-size: 1rem;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+form textarea {
+    border-radius: 15px;
+    resize: none;
+    text-align: left;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    background: #ffffff;
+    box-shadow: inset 2px 2px 4px #00000026, inset -2px -2px 4px #ffffffe6;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    margin: 5px;
+    background: linear-gradient(145deg, #bb2ec8, #f5bfa7);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 6px #00000033, -3px -3px 6px #ffffffcc;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+form button:hover {
+    background: linear-gradient(145deg, #f5bfa7, #bb2ec8);
+    box-shadow: 4px 4px 10px #0000004d, -4px -4px 10px #ffffffe6;
+}
+
+form button:active {
+    transform: scale(0.98);
+    background: linear-gradient(145deg, #a2370c, #8a2512);
+}

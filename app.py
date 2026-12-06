@@ -1,0 +1,150 @@
+from flask import Flask, render_template, request, session, redirect, url_for
+import os
+from dotenv import load_dotenv
+import sqlite3
+from capstone_project import DB, create_user, user_login, create_library, add_anime_to_library
+
+load_dotenv()
+
+app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY")
+if not app.secret_key:
+    raise ValueError("Missing SECRET_KEY in .env")
+
+SORT_OPTIONS = {
+    'rating': 'rating DESC, title COLLATE NOCASE, mal_id',
+    'title': "COALESCE(NULLIF(title_eng, ''), title) COLLATE NOCASE, mal_id",
+}
+
+PER_PAGE = 24
+
+def get_database():
+    conn = sqlite3.connect(DB)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+
+    return conn
+
+@app.route('/')
+def home():
+
+    conn = get_database()
+    anime_cards = conn.execute("SELECT * FROM anime WHERE rating IS NOT NULL " 
+                         "ORDER BY rating DESC LIMIT 16").fetchall()
+    conn.close()
+
+    return render_template('index.html', anime_cards=anime_cards)
+
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
+
+
+@app.route('/join', methods=['GET', 'POST'])
+def join():
+
+    error = None
+
+    if request.method == 'POST':
+
+        username = request.form.get('username', '').strip()
+        email = request.form.get('email', '').strip()
+        password = request.form.get('password', '')
+        confirm_password = request.form.get('confirm_password', '')
+
+        if not username or not email or not password or not confirm_password:
+            error = "Please fill out all fields."
+        elif password != confirm_password:
+            error = "Passwords do not match."
+
+        else:
+            conn = get_database()
+
+            try:
+                user_id = create_user(conn, username, email, password)
+
+                create_library(conn, user_id, "My Anime")
+
+                conn.commit()
+
+                session['user_id'] = user_id
+
+                return redirect(url_for('home'))
+
+            except ValueError as e:
+                conn.rollback()
+                error = str(e)
+
+            finally:
+                conn.close()
+
+    return render_template('join.html', error=error)
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+
+    error = None
+
+    if request.method == 'POST':
+
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '')
+
+        conn = get_database()
+
+        try:
+            user_id = user_login(conn, username, password)
+
+            if user_id is None:
+                error = "Invalid username or password."
+
+            else:
+                session['user_id'] = user_id
+                return redirect(url_for('home'))
+
+        finally:
+            conn.close()
+
+    return render_template('login.html', error=error)
+
+@app.route('/logout', methods=['POST'])
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
+
+
+@app.route('/anime')
+def anime():
+
+    search_query = request.args.get('q', '').strip()
+
+    conn = get_database()
+
+    try:
+        if search_query:
+            search_pattern = f"%{search_query}%"
+
+            anime_results = conn.execute("""
+                SELECT *
+                FROM anime
+                WHERE title LIKE ?
+                   OR title_eng LIKE ?
+                ORDER BY rating DESC
+            """, (search_pattern, search_pattern)).fetchall()
+
+        else:
+            anime_results = []
+
+    finally:
+        conn.close()
+
+    return render_template('anime.html', anime_results=anime_results, search_query=search_query)
+
+if __name__ == '__main__':
+    app.run(debug=True)

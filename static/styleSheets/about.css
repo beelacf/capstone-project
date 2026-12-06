@@ -1,0 +1,150 @@
+/*
+    Author: Izabella fonseca
+    Date: 11/18/2024
+*/
+
+
+h2 {
+    margin-top: 50px;
+    color: #bb2ec8;
+    border: solid 1px;
+    border-radius: 35px;
+    padding-left: 0px;
+    border-color: black;
+    background-color: #cbc6ed56;
+    text-align: center;
+}
+
+header p {
+    width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero {
+    text-align: center;
+    text-shadow: 1px 1px 3px #c21c9893;
+    color: #a3159c7a;
+}
+
+nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.community-section {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #f5e8ec;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.community-section h2 {
+    font-size: 1.7rem;
+    color: #a3159c9c;
+    margin-bottom: 20px;
+}
+
+.community-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.community-member {
+    text-align: center;
+    width: 250px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #f5e8ec, #d4e5ee);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.community-member:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.community-member img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.community-member h3 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: #a3159c9c;
+}
+
+.community-member p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.team-section {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #f5e8ec;
+    border-radius: 10px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.team-section h2 {
+    font-size: 1.7rem;
+    color: #a3159c9c;
+    margin-bottom: 20px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.team-member {
+    text-align: center;
+    width: 250px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #f5e8ec, #d4e5ee);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.team-member:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.team-member img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.team-member h3 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: #bb2ec8;
+}
+
+.team-member p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #555;
+}
