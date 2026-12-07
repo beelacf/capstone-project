@@ -1,0 +1,121 @@
+/*
+    Author: Izabella Fonseca
+    Date: 12/06/2026
+*/
+
+.hero {
+    text-align: center;
+    padding: 25px 20px;
+    text-shadow: 1px 1px 3px #de999942;
+}
+
+.hero h1 {
+    color: #a27da5;
+    font-size: 32px;
+}
+
+.hero h2 {
+    color: #946c91;
+    font-size: 23px;
+}
+
+.hero p {
+    color: #94602b;
+    font-size: 16px;
+}
+
+.form-group {
+    max-width: 450px;
+    margin: 30px auto 50px;
+    padding: 35px 45px;
+    background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
+    border: 1px solid #e5d4df;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #00000018;
+    text-align: center;
+}
+
+.form-group form h2 {
+    color: #a27da5;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.form-group form p {
+    color: #94602b;
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    text-align: left;
+    color: #946c91;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #d8c5d8;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #444;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #a27da5;
+    box-shadow: 0 0 5px #a27da550;
+}
+
+.form-group button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #aec294;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.form-group button:hover {
+    background: #879e79;
+    transform: translateY(-2px);
+}
+
+.form-group button:active {
+    transform: translateY(0);
+}
+
+.form-group .error {
+    color: #c0394b;
+    background-color: #fce4e4;
+    border: 1px solid #e8b8bd;
+    border-radius: 7px;
+    padding: 10px;
+    margin-bottom: 18px;
+}
+
+.form-group > p {
+    color: #94602b;
+    margin-top: 20px;
+}
+
+.form-group a {
+    color: #946c91;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.form-group a:hover {
+    color: #a27da5;
+    text-decoration: underline;
+}
