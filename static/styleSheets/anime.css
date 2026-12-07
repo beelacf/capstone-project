@@ -106,12 +106,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    border: none;
+    outline: none;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.7);
+    background: #aec294;
     color: #fff;
     font-size: 22px;
     line-height: 1;
     text-decoration: none;
+    cursor: pointer;
     transition: transform 0.15s, background 0.15s;
 }
 
@@ -188,4 +191,63 @@ footer {
     .anime-card h3 {
         font-size: 0.9rem;
     }
+}
+
+dialog {
+    margin: auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid #e5d4df;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 8px 20px #b9a4b066;
+    color: #765f68;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 {
+    color: #a27da5;
+    text-align: center;
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+dialog label {
+    color: #946c91;
+    font-weight: bold;
+}
+
+dialog select,
+dialog input,
+dialog button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 45px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+}
+
+dialog select,
+dialog input {
+    border: 2px solid #c5b2c9;
+    background-color: #ffffffc9;
+    color: #765f68;
+}
+
+dialog button {
+    border: none;
+    background-color: #aec294;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
 }

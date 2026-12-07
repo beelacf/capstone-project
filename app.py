@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import os
 from dotenv import load_dotenv
 import sqlite3
-from capstone_project import DB, create_user, user_login, create_library, add_anime_to_library
+from capstone_project import DB, create_user, user_login, create_library, add_anime_to_library, get_library
 
 load_dotenv()
 
@@ -127,6 +127,8 @@ def anime():
     conn = get_database()
 
     try:
+        libraries = get_library(conn, session['user_id']) if session.get('user_id') else []
+
         if search_query:
             search_pattern = f"%{search_query}%"
 
@@ -144,7 +146,27 @@ def anime():
     finally:
         conn.close()
 
-    return render_template('anime.html', anime_results=anime_results, search_query=search_query)
+    return render_template('anime.html', anime_results=anime_results, search_query=search_query, libraries=libraries)
+
+@app.post('/add_anime')
+def add_anime():
+    user_id = session.get('user_id')
+    if not user_id:
+        return "Unauthorized", 401
+
+    mal_id = request.form.get('mal_id', type=int)
+    library_id = request.form.get('library_id', type=int)
+    new_name = request.form.get('new_name', '').strip()
+
+    with get_database() as conn:
+        if new_name:
+            library_id = create_library(conn, user_id, new_name)
+        elif not any(lib['library_id'] == library_id
+                     for lib in get_library(conn, user_id)):
+            return "Invalid library", 400
+        add_anime_to_library(conn, library_id, mal_id)
+
+    return "Success"
 
 if __name__ == '__main__':
     app.run(debug=True)

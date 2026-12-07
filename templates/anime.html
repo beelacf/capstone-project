@@ -76,10 +76,8 @@
         <section class="anime-grid">
             {% for anime in anime_results %}
                 <div class="anime-card">
-                    <a href="{{ url_for('join', add=anime['mal_id']) }}"
-                        class="add-btn"
-                        title="Add to your library"
-                        aria-label="Add {{ anime['title_eng'] or anime['title'] }} to your library">+</a>
+                    <button class="add-btn" type="button"
+                            onclick="openModal({{ anime['mal_id'] }})">+</button>
                     {% if anime['image_url'] %}
                         <img src="{{ anime['image_url'] }}"
                              alt="{{ anime['title'] }} poster">
@@ -103,6 +101,31 @@
             </div>
         {% endif %}
 
+        <dialog id="modal">
+            <form id="add-form">
+                <h2>Add Anime to Library</h2>
+
+                <input type="hidden" name="mal_id" id="mal-id">
+
+                <label for="library-select">Choose a library:</label>
+
+                <select name="library_id" id="library-select">
+                    {% for lib in libraries %}
+                        <option value="{{ lib['library_id'] }}">
+                            {{ lib['name'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label for="new-name">Or create a new list:</label>
+                <input name="new_name" id="new-name"
+                    placeholder="Enter a new library name">
+
+                <button type="submit">Add</button>
+                <button type="button" onclick="modal.close()">Cancel</button>
+            </form>
+</dialog>
+
     </main>
 
     <footer>
@@ -112,6 +135,37 @@
         </address>
     </footer>
 
+    <script>
+    const modal = document.getElementById("modal");
+    const form = document.getElementById("add-form");
+
+    function openModal(id) {
+        form.reset();
+        document.getElementById("mal-id").value = id;
+        modal.showModal();
+    }
+
+    form.onsubmit = async (event) => {
+        event.preventDefault();
+
+        const data = new FormData(form);
+
+        const response = await fetch("/add_anime", {
+            method: "POST",
+            body: data
+        });
+
+        if (response.ok) {
+            modal.close();
+
+            if (data.get("new_name").trim()) {
+                window.location.reload();
+            }
+        } else {
+            alert("Unable to add anime.");
+        }
+    };
+    </script>
 </body>
 
 </html>

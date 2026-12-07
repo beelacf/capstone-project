@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 import time
 import hmac
 import hashlib
-import secrets
 import bcrypt
 
 load_dotenv()
@@ -366,6 +365,12 @@ def add_anime_to_library(conn, library_id: int, mal_id: int) -> None:
     conn.execute(""" 
         INSERT OR IGNORE INTO user_library (library_id, mal_id)
         VALUES (?, ?)
+    """, (library_id, mal_id))
+
+def remove_anime_from_library(conn, library_id: int, mal_id: int) -> None:
+    conn.execute("""
+        DELETE FROM user_library
+        WHERE library_id = ? AND mal_id = ?
     """, (library_id, mal_id))
 
 def get_library(conn, user_id: int) -> list:
