@@ -1,0 +1,101 @@
+
+/*
+    Author: Izabella Fonseca
+    Date: 12/06/2026
+*/
+
+.dashboard-header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.dashboard-header h1 {
+    color: #a27da5;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 3px #c9be2080;
+}
+
+.dashboard-header p {
+    color: #94602b;
+    font-size: 1.05rem;
+}
+
+.library-section {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.library-section h2 {
+    color: #a27da5;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.library-card {
+    padding: 25px;
+    border-radius: 15px;
+    background: #ffffffb8;
+    border: 1px solid #e5d4df;
+    box-shadow: 0 4px 10px #b9a4b033;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.library-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px #a8916a50;
+}
+
+.library-card h3 {
+    color: #946c91;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.library-card p {
+    color: #765f68;
+    font-size: 1rem;
+}
+
+.library-card a,
+.dashboard-actions a {
+    display: inline-block;
+    padding: 11px 22px;
+    margin-top: 12px;
+    border-radius: 20px;
+    background: #aec294;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.library-card a:hover,
+.dashboard-actions a:hover {
+    background: #879e79;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px #879e7950;
+}
+
+.dashboard-actions {
+    text-align: center;
+    margin: 40px 20px;
+}
+
+.library-section > p {
+    color: #765f68;
+    padding: 30px;
+    font-size: 1.05rem;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+}

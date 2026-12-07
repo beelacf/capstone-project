@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 import os
 from dotenv import load_dotenv
 import sqlite3
-from capstone_project import DB, create_user, user_login, create_library, add_anime_to_library, get_library
+from capstone_project import DB, create_user, user_login, create_library, add_anime_to_library, get_library, remove_anime_from_library, get_anime_from_library, count_anime_per_library
 
 load_dotenv()
 
@@ -113,6 +113,71 @@ def login():
 
     return render_template('login.html', error=error)
 
+@app.route('/dashboard')
+def dashboard():
+
+    user_id = session.get('user_id')
+
+    if not user_id:
+        return redirect(url_for('login'))
+
+    conn = get_database()
+
+    try:
+        user = conn.execute("""
+            SELECT username
+            FROM user
+            WHERE user_id = ?
+        """, (user_id,)).fetchone()
+
+        libraries = get_library(conn, user_id)
+
+        library_data = []
+
+        for library in libraries:
+            library_data.append({
+                'library_id': library['library_id'],
+                'name': library['name'],
+                'count': count_anime_per_library(
+                    conn, library['library_id']
+                )
+            })
+
+    finally:
+        conn.close()
+
+    return render_template('dashboard.html', username=user['username'], libraries=library_data)
+
+@app.route('/library/<int:library_id>')
+def view_library(library_id):
+
+    user_id = session.get('user_id')
+
+    if not user_id:
+        return redirect(url_for('login'))
+
+    conn = get_database()
+
+    try:
+        libraries = get_library(conn, user_id)
+
+        library = None
+
+        for lib in libraries:
+            if lib['library_id'] == library_id:
+                library = lib
+
+        if library is None:
+            return redirect(url_for('dashboard'))
+
+        anime_list = get_anime_from_library(conn, library_id)
+
+    finally:
+        conn.close()
+
+    return render_template('library.html', library=library, anime_list=anime_list)
+
+
 @app.route('/logout', methods=['POST'])
 def logout():
     session.clear()
@@ -167,6 +232,33 @@ def add_anime():
         add_anime_to_library(conn, library_id, mal_id)
 
     return "Success"
+
+@app.post('/remove_anime')
+def remove_anime():
+
+    user_id = session.get('user_id')
+
+    if not user_id:
+        return "Unauthorized", 401
+
+    library_id = request.form.get('library_id', type=int)
+    mal_id = request.form.get('mal_id', type=int)
+
+    conn = get_database()
+
+    try:
+        libraries = get_library(conn, user_id)
+
+        if not any(lib['library_id'] == library_id for lib in libraries):
+            return "Unauthorized", 403
+
+        remove_anime_from_library(conn, library_id, mal_id)
+        conn.commit()
+
+    finally:
+        conn.close()
+
+    return redirect(url_for('view_library', library_id=library_id))
 
 if __name__ == '__main__':
     app.run(debug=True)

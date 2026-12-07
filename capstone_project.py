@@ -112,7 +112,7 @@ def get_anime_per_page(page: int, api_key: str):
 
 def get_all_catalog(conn, api_key: str):
 
-    page = 405
+    page = 1
 
     while True:
 
@@ -414,7 +414,7 @@ if __name__ == "__main__":
         conn.execute("PRAGMA foreign_keys = ON")
 
         api_key = load_api_key()
-        # get_all_catalog(conn, api_key)
+        get_all_catalog(conn, api_key)
 
         # user_id = create_user(conn, "bebela", "bebela123@gmail.com", "uashduashuasdsahu")
         # print(f"User created. User ID: {user_id}")

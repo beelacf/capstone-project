@@ -29,7 +29,7 @@ nav {
     text-decoration: none;
 }
 
-form {
+.join-form {
     max-width: 400px;
     margin: 50px auto;
     padding: 50px;
@@ -40,14 +40,14 @@ form {
     padding-right: 75px;
 }
 
-form h2 {
+.join-form h2 {
     font-size: 1.8rem;
     margin: 20px;
     color: #8aa1c8;
     text-shadow: 1px 1px 3px #de999942;
 }
 
-form input {
+.join-form input {
     width: 100%;
     margin-bottom: 12px;
     padding: 12px;
@@ -60,13 +60,13 @@ form input {
     transition: all 0.3s ease-in-out;
 }
 
-form input:focus {
+.join-form input:focus {
     outline: none;
     background: #ffffff;
     box-shadow: inset 2px 2px 4px #00000026, inset -2px -2px 4px #ffffffe6;
 }
 
-form button {
+.join-form button {
     width: 100%;
     padding: 12px;
     margin: 5px;
@@ -82,17 +82,17 @@ form button {
     transition: all 0.3s ease-in-out;
 }
 
-form button:hover {
+.join-form button:hover {
     background: linear-gradient(145deg, #f5bfa7, #bb2ec8);
     box-shadow: 4px 4px 10px #0000004d, -4px -4px 10px #ffffffe6;
 }
 
-form button:active {
+.join-form button:active {
     transform: scale(0.98);
     background: linear-gradient(145deg, #a2370c, #8a2512);
 }
 
-form select {
+.join-form select {
     width: 100%;
     margin-bottom: 12px;
     padding: 8px;

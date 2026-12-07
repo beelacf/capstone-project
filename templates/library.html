@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{ library['name'] }} | Anime Hub</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styleSheets/main.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styleSheets/library.css') }}">
+</head>
+
+<body>
+
+    <header>
+        {% include 'includes/header.html' %}
+        <div class="library-header">
+            <h1>{{ library['name'] }}</h1>
+            <p>Your anime collection</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="anime-grid">
+
+            {% if anime_list %}
+                {% for anime in anime_list %}
+                    <div class="anime-card">
+
+                        {% if anime['image_url'] %}
+                            <img src="{{ anime['image_url'] }}"
+                                 alt="{{ anime['title'] }}">
+                        {% endif %}
+                        <h3>{{ anime['title'] }}</h3>
+                        <p>Episodes: {{ anime['episodes'] or 'Unknown' }}</p>
+                        <p>Rating: {{ anime['rating'] or 'N/A' }}</p>
+                        <form action="{{ url_for('remove_anime') }}"
+                              method="POST">
+                            <input type="hidden"
+                                   name="library_id"
+                                   value="{{ library['library_id'] }}">
+
+                            <input type="hidden"
+                                   name="mal_id"
+                                   value="{{ anime['mal_id'] }}">
+
+                            <button type="submit">Remove</button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>This library is empty. Browse anime to add some!</p>
+            {% endif %}
+        </section>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </main>
+
+</body>
+</html>

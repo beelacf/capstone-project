@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>My Dashboard | Anime Hub</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styleSheets/main.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styleSheets/dashboard.css') }}">
+</head>
+
+<body>
+    <header>
+        {% include 'includes/header.html' %}
+        <div class="dashboard-header">
+            <h1>Welcome, {{ username }}!</h1>
+            <p>Manage your anime collections.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="library-section">
+            <h2>My Libraries</h2>
+            {% if libraries %}
+                <div class="library-grid">
+                    {% for library in libraries %}
+                        <div class="library-card">
+                            <h3>{{ library['name'] }}</h3>
+                            <p>{{ library['count'] }} anime</p>
+                            <a href="{{ url_for('view_library',
+                                library_id=library['library_id']) }}">
+                                View Library
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>You don't have any libraries yet.</p>
+            {% endif %}
+        </section>
+
+        <div class="dashboard-actions">
+            <a href="{{ url_for('anime') }}">Browse Anime</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Anime Hub. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

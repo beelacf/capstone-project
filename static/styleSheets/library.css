@@ -1,0 +1,123 @@
+
+/*
+    Author: Izabella Fonseca
+    Date: 12/06/2026
+*/
+
+.library-header {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.library-header h1 {
+    color: #a27da5;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 3px #c9be2080;
+}
+
+.library-header p {
+    color: #94602b;
+    font-size: 1.05rem;
+}
+
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 25px;
+    padding: 25px 5%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.anime-card {
+    position: relative;
+    background: #ffffffb8;
+    border: 1px solid #e5d4df;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px #b9a4b033;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px #a8916a50;
+}
+
+.anime-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.anime-card h3 {
+    color: #946c91;
+    font-size: 1.05rem;
+    min-height: 42px;
+    margin: 15px 0 10px;
+}
+
+.anime-card p {
+    color: #765f68;
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.anime-card form {
+    margin: 12px 0 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+}
+
+.anime-card button {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 20px;
+    background: #aec294;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.anime-card button:hover {
+    background: #879e79;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px #879e7950;
+}
+
+main > a {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 11px 22px;
+    border-radius: 20px;
+    background: #aec294;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+main > a:hover {
+    background: #879e79;
+}
+
+main > p {
+    text-align: center;
+    color: #765f68;
+    padding: 40px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 40px;
+}
