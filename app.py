@@ -11,13 +11,6 @@ app.secret_key = os.getenv("SECRET_KEY")
 if not app.secret_key:
     raise ValueError("Missing SECRET_KEY in .env")
 
-SORT_OPTIONS = {
-    'rating': 'rating DESC, title COLLATE NOCASE, mal_id',
-    'title': "COALESCE(NULLIF(title_eng, ''), title) COLLATE NOCASE, mal_id",
-}
-
-PER_PAGE = 24
-
 def get_database():
     conn = sqlite3.connect(DB)
     conn.row_factory = sqlite3.Row
