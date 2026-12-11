@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
-<!-- 
-    Author: Izabella fonseca
-    Date: 11/18/2024
+<!--
+    Author: Izabella Fonseca
+    Date: 12/08/2026
 -->
 
 <html lang="en">
 
 <head>
-    <title>Homepage</title>
+    <title>Anime Hub - Your Personal Anime Library</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/index.css') }}">
 </head>
@@ -16,117 +18,116 @@
 <body>
     <header>
         {% include 'includes/header.html' %}
+
         <div class="hero">
             <h1>Welcome to Anime Hub</h1>
-            <p>Your ultimate hub for anime enthusiasts worldwide. Dive into a 
-                vibrant community where passion meets creativity!</p>
-                <br>
+            <p>
+                Your personal space to discover anime, build your collection,
+                and keep all your favorite titles organized in one place.
+            </p>
+            <a href="{{ url_for('anime') }}" class="hero-button">Explore Anime</a>
         </div>
     </header>
 
     <main>
-        <br>        
-        <section class="anime-section">
-            <h2 class="anime-heading">Our Purpose</h2>
-            <p class="anime-description">Anime Hub is dedicated to bringing together anime fans from all over the globe. With engaging discussions, fan art showcases, and community events, we foster a love for anime in all its forms.</p>
-        </section>
 
-        <section class="anime-section">
-            <h2 class="anime-heading">Our Achievements</h2>
-            <ul class="anime-description">
-                <li>Hosted over 100 anime watch parties worldwide.</li>
-                <li>Partnered with leading anime studios for exclusive sneak peeks.</li>
-                <li>Built a growing community of 50,000+ members!</li>
-            </ul>
-        </section>
-
-        <section class="anime-section">
-            <br>
-            <h2 class="anime-heading">Discover Our Most Rated Animes!</h2>
+        <section class="anime-section intro-section">
+            <h2 class="anime-heading">Your Anime Collection Starts Here</h2>
             <p class="anime-description">
-                Explore our curated selection of anime masterpieces! Each anime 
-                comes with its own poster, ratings, and a brief review.
-                Click "See More" under each anime to uncover why it’s a must-watch. 
-                Whether you’re a seasoned fan or new to anime, there’s something here 
-                for everyone.
+                Anime Hub makes it easier to explore the world of anime and
+                organize the titles you love. Browse a catalog of anime,
+                discover new series, and create personalized libraries
+                to keep your collection organized.
             </p>
-        </section>      
+        </section>
+
+        <section class="anime-section features-section">
+            <h2 class="anime-heading">What You Can Do With Anime Hub</h2>
+
+            <div class="features-container">
+
+                <div class="feature-card">
+                    <h3>Discover Anime</h3>
+                    <p>
+                        Explore the anime catalog and find information about
+                        different series, including descriptions, ratings,
+                        genres, and more.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Organize Your Collection</h3>
+                    <p>
+                        Create personalized libraries and organize anime
+                        into collections that match your interests.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Your Personal Library</h3>
+                    <p>
+                        Keep your selected anime together in one place
+                        and easily revisit the titles you have collected.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="anime-section">
+            <h2 class="anime-heading">Top Rated Anime</h2>
+
+            <p class="anime-description">
+                Looking for something to watch? Explore some of the
+                highest-rated anime in our catalog. Check out their ratings
+                and descriptions to find your next favorite.
+            </p>
+        </section>
 
         <section class="anime-table">
             <div class="anime-grid">
                 {% for anime in anime_cards %}
                 <div class="anime-card">
-                    <img src="{{ anime['image_url']}}" alt="{{ anime['title'] }} poster">
+                    <img src="{{ anime['image_url'] }}" alt="{{ anime['title'] }} poster">
+
                     <h3>{{ anime['title_eng'] or anime['title'] }}</h3>
-                    <p class="rating">Rating: {{ anime['rating'] }}</p>
-                    <button class="see-more" onclick="toggleReview('review{{ anime['mal_id'] }}')">See More</button>
-                    <p class="review" id="review{{ anime['mal_id'] }}">{{ anime['description'] }}</p>
+
+                    <p class="rating">
+                        Rating: {{ anime['rating'] }}
+                    </p>
+
+                    <button class="see-more"
+                        onclick="toggleReview('review{{ anime['mal_id'] }}')">
+                        See More
+                    </button>
+
+                    <p class="review" id="review{{ anime['mal_id'] }}">
+                        {{ anime['description'] }}
+                    </p>
                 </div>
                 {% endfor %}
             </div>
         </section>
 
-
-        <section class="featured-events">
-            <h2>Featured Events</h2>
-            <div class="event-slider">
-                <div class="event-card">
-                    <h3>Anime Trivia Night</h3>
-                    <p><strong>Date:</strong> December 15, 2024</p>
-                    <p><strong>Location:</strong> Anime Hub Cafe, Madison</p>
-                    <p>Join us for a night of fun and trivia. Test your anime knowledge and win exciting prizes!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Cosplay Contest</h3>
-                    <p><strong>Date:</strong> January 20, 2025</p>
-                    <p><strong>Location:</strong> Madison Civic Center</p>
-                    <p>Show off your amazing cosplay skills and compete for the ultimate prize!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Anime Movie Marathon</h3>
-                    <p><strong>Date:</strong> March 5, 2025</p>
-                    <p><strong>Location:</strong> Crown Cinema, Madison</p>
-                    <p>Join us for a day filled with back-to-back screenings of your favorite anime films!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Fan Art Showcase</h3>
-                    <p><strong>Date:</strong> April 22, 2025</p>
-                    <p><strong>Location:</strong> Downtown Art Gallery, Madison</p>
-                    <p>Come and admire stunning fan art created by talented members of the anime community!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Spring Anime Festival</h3>
-                    <p><strong>Date:</strong> May 10, 2025</p>
-                    <p><strong>Location:</strong> Madison Square Park</p>
-                    <p>Celebrate the love of anime with food, games, live music, and cosplay contests at this outdoor festival!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Voice Acting Workshop</h3>
-                    <p><strong>Date:</strong> June 5, 2025</p>
-                    <p><strong>Location:</strong> Madison Drama Center</p>
-                    <p>Learn the art of voice acting from industry professionals. Unleash your inner anime character!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Anime Quiz Championship</h3>
-                    <p><strong>Date:</strong> July 15, 2025</p>
-                    <p><strong>Location:</strong> Anime Hub Cafe, Madison</p>
-                    <p>Prove your anime expertise in this thrilling quiz competition and take home exciting prizes!</p>
-                </div>
-                <div class="event-card">
-                    <h3>Exclusive Anime Premiere</h3>
-                    <p><strong>Date:</strong> August 12, 2025</p>
-                    <p><strong>Location:</strong> Crown Cinema, Madison</p>
-                    <p>Be the first to watch a highly anticipated anime movie premiere with fellow fans!</p>
-                </div>                
-            </div>
+        <section class="anime-section closing-section">
+            <h2 class="anime-heading">Make Anime Hub Your Own</h2>
+            <p class="anime-description">
+                Whether you're exploring anime for the first time or
+                organizing a collection of longtime favorites, Anime Hub
+                gives you a place to bring everything together.
+            </p>
+            <a href="{{ url_for('anime') }}" class="hero-button">Browse the Catalog</a>
         </section>
+
     </main>
 
     <footer>
         <a href="#top" id="back-to-top">Back to Top</a>
-        <p>&copy; 2024 Anime Hub. All rights reserved.</p>
+        <p>&copy; 2026 Anime Hub. All rights reserved.</p>
         <address>
-            <p>Created by: <a href="mailto:ifonseca@madisoncollege.edu">Izabella Fonseca</a></p>
+            <p>Created by:
+                <a href="mailto:ifonseca@madisoncollege.edu">Izabella Fonseca</a>
+            </p>
         </address>
     </footer>
 
@@ -140,10 +141,7 @@
             }
 
             const isHidden = window.getComputedStyle(review).display === "none";
-
             review.style.display = isHidden ? "block" : "none";
-
-            console.log("Toggled:", id);
         }
     </script>
 </body>

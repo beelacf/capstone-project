@@ -1,31 +1,35 @@
+
 /*
-    Author: Izabella fonseca
-    Date: 11/18/2024
+    Author: Izabella Fonseca
+    Date: 12/08/2026
 */
 
-
 h2 {
-    margin-top: 50px;
-    color: #bb2ec8;
-    border: solid 1px;
+    margin: 0 0 25px;
+    padding: 12px 20px;
+    color: #a3159c;
+    border: 1px solid #d8b5dc;
     border-radius: 35px;
-    padding-left: 0px;
-    border-color: black;
     background-color: #cbc6ed56;
     text-align: center;
-}
-
-header p {
-    width: 900px;
-    margin: 0 auto;
-    text-align: center;
-    margin-bottom: 30px;
+    font-size: 1.7rem;
 }
 
 .hero {
     text-align: center;
     text-shadow: 1px 1px 3px #c21c9893;
-    color: #a3159c7a;
+    color: #a3159c;
+    padding: 25px 20px 35px;
+}
+
+.hero p {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto 20px;
+    text-align: center;
+    line-height: 1.6;
+    padding: 0 15px;
+    color: #a3159c;
 }
 
 nav {
@@ -33,105 +37,111 @@ nav {
     margin-bottom: 20px;
 }
 
-.community-section {
+.about-section,
+.features-section,
+.mission-section,
+.team-section {
     text-align: center;
-    padding: 30px 20px;
+    padding: 35px 30px;
     background-color: #f5e8ec;
-    border-radius: 10px;
-    margin: 20px auto;
-    max-width: 900px;
+    border-radius: 15px;
+    margin: 30px auto;
+    max-width: 1000px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.community-section h2 {
-    font-size: 1.7rem;
-    color: #a3159c9c;
-    margin-bottom: 20px;
+.about-section p,
+.mission-section p {
+    max-width: 850px;
+    margin: 15px auto;
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.8;
 }
 
-.community-container {
+.features-section > p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.features-container {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
 }
 
-.community-member {
+.feature-card {
+    display: flex;
+    flex-direction: column;
     text-align: center;
     width: 250px;
     padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    border: 1px solid #e2c8df;
+    border-radius: 15px;
     background: linear-gradient(to bottom, #f5e8ec, #d4e5ee);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.community-member:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
-.community-member img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
+.feature-card img {
+    width: 100%;
+    height: 160px;
     object-fit: cover;
-    margin-bottom: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
 }
 
-.community-member h3 {
+.feature-card h3 {
     margin: 10px 0;
     font-size: 1.2rem;
-    color: #a3159c9c;
+    color: #a3159c;
 }
 
-.community-member p {
+.feature-card p {
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #555;
 }
 
-.team-section {
-    text-align: center;
-    padding: 30px 20px;
-    background-color: #f5e8ec;
-    border-radius: 10px;
-    margin: 20px auto;
-    max-width: 900px;
-}
-
-.team-section h2 {
-    font-size: 1.7rem;
-    color: #a3159c9c;
-    margin-bottom: 20px;
+.mission-section {
+    background: linear-gradient(to bottom right, #f5e8ec, #e7e5f5);
 }
 
 .team-container {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    align-items: stretch;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
 .team-member {
     text-align: center;
     width: 250px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #e2c8df;
+    border-radius: 15px;
     background: linear-gradient(to bottom, #f5e8ec, #d4e5ee);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .team-member:hover {
-    transform: scale(1.05);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
 .team-member img {
-    width: 120px;
-    height: 120px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 10px;
@@ -140,11 +150,41 @@ nav {
 .team-member h3 {
     margin: 10px 0;
     font-size: 1.2rem;
-    color: #bb2ec8;
+    color: #a3159c;
 }
 
 .team-member p {
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #555;
+}
+
+@media (max-width: 768px) {
+
+    .about-section,
+    .features-section,
+    .mission-section,
+    .team-section {
+        margin: 20px 15px;
+        padding: 25px 18px;
+    }
+
+    .features-container,
+    .team-container {
+        gap: 18px;
+    }
+
+    .feature-card,
+    .team-member {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
 }

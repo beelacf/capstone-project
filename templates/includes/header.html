@@ -1,28 +1,34 @@
+
 <nav class="navbar">
-    <a href="{{ url_for('home') }}" class="nav-item">
+    <a href="{{ url_for('home') }}" class="nav-item nav-home">
         Home
         <span class="hover-box">🏠 Welcome!</span>
     </a>
-    <a href="{{ url_for('about') }}" class="nav-item">
+
+    <a href="{{ url_for('about') }}" class="nav-item nav-about">
         About Us
         <span class="hover-box">💡 Learn More!</span>
     </a>
-    <a href="{{ url_for('contact') }}" class="nav-item">
+
+    <a href="{{ url_for('contact') }}" class="nav-item nav-contact">
         Contact Us
         <span class="hover-box">📞 Reach Out!</span>
     </a>
+
     {% if not session.get('user_id') %}
-        <a href="{{ url_for('join') }}" class="nav-item">
+        <a href="{{ url_for('join') }}" class="nav-item nav-join">
             Join Us
             <span class="hover-box">🤝 Join Now!</span>
         </a>
     {% endif %}
-    <a href="{{ url_for('anime') }}" class="nav-item">
+
+    <a href="{{ url_for('anime') }}" class="nav-item nav-anime">
         Animes
         <span class="hover-box">🔎 Find Anime!</span>
     </a>
+
     {% if session.get('user_id') %}
-        <a href="{{ url_for('dashboard') }}" class="nav-item">
+        <a href="{{ url_for('dashboard') }}" class="nav-item nav-library">
             My Library
             <span class="hover-box">📚 Your anime!</span>
         </a>
@@ -35,11 +41,12 @@
                 <span class="hover-box">👋 See you soon!</span>
             </form>
         {% else %}
-            <a href="{{ url_for('login') }}" class="nav-item">
+            <a href="{{ url_for('login') }}" class="nav-item nav-login">
                 Sign In
                 <span class="hover-box">🔑 Welcome back!</span>
             </a>
         {% endif %}
     </div>
 </nav>
+
 <img id="logo" src="{{ url_for('static', filename='images/thumbnail_image0.png') }}" alt="Anime Hub Logo">

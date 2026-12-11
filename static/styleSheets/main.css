@@ -1,7 +1,3 @@
-/*
-    Author: Izabella fonseca
-    Date: 11/18/2024
-*/
 
 #logo {
     width: 300px;
@@ -10,11 +6,11 @@
 
 header {
     width: auto;
-    color: #7a3b1964;    
+    color: #748fa7;
     text-align: center;
     padding: 20px;
     padding-top: 1em;
-    padding-bottom: 0em;
+    padding-bottom: 0;
     margin: 0;
     background: #d4e5ee4b;
 }
@@ -32,13 +28,17 @@ body {
 }
 
 a {
-    color: #a8916a;
+    color: #748fa7;
     text-decoration: none;
     font-size: large;
     font-weight: bold;
     display: inline;
     padding: 10px;
-    text-shadow: 1px 1px 3px #c9be2080;
+    text-shadow: 1px 1px 3px #748fa766;
+}
+
+h1, h2, h3 {
+    color: #5d7891;
 }
 
 h2, p {
@@ -47,7 +47,7 @@ h2, p {
 
 footer {
     padding-top: 15px;
-    color: #94602bcf;
+    color: #94602b;
 }
 
 footer address {
@@ -63,9 +63,10 @@ footer a {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #87999859;
+    flex-wrap: wrap;
+    background-color: #87999830;
     padding: 15px 20px;
-    border-bottom: 2px solid #ffe5f1;
+    border-bottom: 2px solid #d4e5ee;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
@@ -73,50 +74,99 @@ footer a {
     position: relative;
     margin: 0 15px;
     font-size: 1.1rem;
-    color: #aec294;
     text-decoration: none;
     font-weight: bold;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-    transition: color 0.3s ease;
-    
+    transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
-.nav-item:hover {
-    color: #ffe5f1;
+.navbar a.nav-home {
+    color: #748fa7;
+    text-shadow: 1px 1px 3px #748fa766;
 }
 
-/* Logout button styled like the nav links */
+.navbar a.nav-about {
+    color: #879e79;
+    text-shadow: 1px 1px 3px #879e7966;
+}
+
+.navbar a.nav-contact {
+    color: #a27da5;
+    text-shadow: 1px 1px 3px #a27da566;
+}
+
+.navbar a.nav-join {
+    color: #a96888;
+    text-shadow: 1px 1px 3px #a9688866;
+}
+
+.navbar a.nav-anime {
+    color: #bb805f;
+    text-shadow: 1px 1px 3px #bb805f66;
+}
+
+.navbar a.nav-library {
+    color: #748fa7;
+    text-shadow: 1px 1px 3px #748fa766;
+}
+
+.navbar a.nav-login {
+    color: #a96888;
+    text-shadow: 1px 1px 3px #a9688866;
+}
+
+.navbar a.nav-item:hover {
+    color: #344f6a;
+    text-shadow: 1px 1px 4px #344f6a66;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+}
+
 form.nav-item {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    margin: 0 15px;
+    padding: 0;
 }
 
 form.nav-item button {
-    background: none;
-    border: none;
-    padding: 0;
+    background: #748fa7;
+    color: white;
+    border: 1px solid #748fa7;
+    border-radius: 20px;
+    padding: 9px 21px;
     margin: 0;
     font-family: inherit;
-
+    font-size: 0.95rem;
     font-weight: bold;
-
-    text-shadow: inherit;
+    text-shadow: none;
     cursor: pointer;
-    transition: color 0.3s ease;
+    transition: all 0.25s ease;
 }
 
-form.nav-item:hover button,
-form.nav-item button:focus {
-    color: #bb4420;           /* same hover color as .nav-item:hover */
+form.nav-item button:hover {
+    background: #5d7891;
+    border-color: #5d7891;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 9px rgba(93, 120, 145, 0.3);
+}
+
+form.nav-item button:focus-visible {
+    outline: 2px solid #5d7891;
+    outline-offset: 3px;
 }
 
 .hover-box {
-    display: none; 
+    display: none;
     position: absolute;
     top: 40px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #fff;
-    color: #a27da5;
+    background: #fff;
+    color: #5d7891;
     font-size: 0.9rem;
     padding: 8px 10px;
     border-radius: 8px;
@@ -146,7 +196,10 @@ form.nav-item button:focus {
     form {
         padding: 20px;
     }
-    form input, form textarea, form select {
+
+    form input,
+    form textarea,
+    form select {
         font-size: 1rem;
     }
 }

@@ -4,88 +4,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
+    <title>About Us - Anime Hub</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styleSheets/about.css') }}">
 </head>
 
 <body>
+
     <header>
         {% include 'includes/header.html' %}
+
         <div class="hero">
             <h1>About Anime Hub</h1>
-            <p>Your hub for all things anime, built by fans for fans!</p>
-            <br>
+            <p>Your personal space to discover, organize, and keep track of anime.</p>
         </div>
     </header>
 
     <main>
-        <section class="community-section">
-            <h2>Our Community</h2>
+        <section class="about-section">
+            <h2>What is Anime Hub?</h2>
+
             <p>
-                Anime Hub is more than a website; it's a vibrant community of anime enthusiasts, creators, and fans who come together to share their passion.
+                Anime Hub is a personal anime library designed to make discovering
+                and organizing anime easier. Whether you are exploring new series
+                or keeping track of your favorite shows, Anime Hub provides a
+                centralized place to manage your anime collection.
             </p>
-            <div class="community-container">
-                <div class="community-member">
-                    <img src="static/images/anime-expo.jpg" alt="Community Event 1">
-                    <h3>Anime Expo</h3>
-                    <p>One of the largest anime gatherings, bringing fans and creators together to celebrate anime culture.</p>
-                </div>
-                <div class="community-member">
-                    <img src="static/images/cosplay.jpg" alt="Community Event 2">
-                    <h3>Cosplay Contest</h3>
-                    <p>A showcase of creativity and passion, featuring some of the best cosplayers in the community.</p>
-                </div>
-                <div class="community-member">
-                    <img src="static/images/disney-fett-cosplay-660x400.jpg" alt="Community Event 3">
-                    <h3>Fan Meet-Up</h3>
-                    <p>A fun event where fans connect, share their love for anime, and build lasting friendships.</p>
-                </div>
-            </div>
-        </section>        
 
-        <section class="team-section">
-            <h2>Meet the Team</h2>
             <p>
-                Behind Anime Hub is a group of dedicated anime lovers who work hard to bring this platform to life. Meet the faces behind the magic:
+                Our platform allows users to browse an anime catalog, explore
+                information about different series, and create personalized
+                libraries to organize the anime they want to watch, are currently
+                watching, or have already completed.
             </p>
-            <div class="team-container">
-                <div class="team-member">
-                    <img src="static/images/alice-synthesis.webp" alt="Team Member 1">
-                    <h3>Zaberou</h3>
-                    <p>Founder & Visionary</p>
+        </section>
+
+
+        <section class="features-section">
+            <h2>Explore Anime Hub</h2>
+
+            <p>
+                Everything you need to keep your anime collection organized
+                in one place.
+            </p>
+
+            <div class="features-container">
+
+                <div class="feature-card">
+                    <img src="{{ url_for('static', filename='images/browse.jfif') }}"
+                         alt="Anime catalog">
+
+                    <h3>Discover Anime</h3>
+
                     <p>
-                        Zab is the heart and soul of Anime Hub. With her deep love for storytelling and community-building, she ensures the platform grows and thrives.
+                        Browse an extensive anime catalog and explore information
+                        about different series, including descriptions, genres,
+                        ratings, and other details.
                     </p>
                 </div>
 
-                <div class="team-member">
-                    <img src="static/images/gabs.webp" alt="Team Member 2">
-                    <h3>Gabsz</h3>
-                    <p>Creative Director</p>
+                <div class="feature-card">
+                    <img src="{{ url_for('static', filename='images/catalog.jpg') }}"
+                         alt="Personal anime library">
+
+                    <h3>Build Your Library</h3>
+
                     <p>
-                        Gabsz brings artistic flair to Anime Hub. From designing visuals to curating content, he ensures every visitor feels immersed in the anime world.
+                        Create personalized libraries to organize your anime
+                        collection. Keep your favorite series together and
+                        organize your watchlist your way.
                     </p>
                 </div>
 
-                <div class="team-member">
-                    <img src="static/images/rikyu.webp" alt="Team Member 3">
-                    <h3>IzzypewpeU</h3>
-                    <p>Community Manager</p>
+                <div class="feature-card">
+                    <img src="{{ url_for('static', filename='images/watchlist.jfif') }}"
+                         alt="Anime search">
+
+                    <h3>Keep it All in One Place</h3>
+
                     <p>
-                        Izzy is the voice of the community. She organizes events, moderates discussions, and ensures everyone feels welcome at Anime Hub.
+                        Access your anime collection from one convenient location.
+                        Make your collection easier to manage.
                     </p>
                 </div>
+
             </div>
         </section>
+
+        <section class="mission-section">
+            <h2>Our Mission</h2>
+
+            <p>
+                Anime Hub was created with a simple goal: to make anime
+                collections easier to manage. As anime fans, we know how
+                difficult it can be to keep track of all the series we want
+                to watch, the ones we are currently following, and those
+                we have already finished.
+            </p>
+
+            <p>
+                We wanted to create a platform where users could organize
+                their anime collections in a simple, accessible, and
+                personalized way.
+            </p>
+        </section>
+
+        <section class="team-section">
+            <h2>Meet the Creator</h2>
+
+            <p>
+                Anime Hub was developed as a personal software project
+                inspired by a passion for anime and an interest in building
+                useful applications.
+            </p>
+
+            <div class="team-container">
+
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/alice-synthesis.webp') }}"
+                         alt="Anime-inspired avatar">
+
+                    <h3>Zaberou</h3>
+
+                    <p>Founder & Developer</p>
+
+                    <p>
+                        Responsible for the development and design of Anime Hub,
+                        including its database, backend functionality, and
+                        user experience.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
+
     <footer>
-        <p>&copy; 2024 Anime Hub. All rights reserved.</p>
+        <p>&copy; 2026 Anime Hub. All rights reserved.</p>
+
         <address>
-            <p>Created by: <a href="mailto:ifonseca@madisoncollege.edu">Izabella Fonseca</a></p>
+            <p>
+                Created by:
+                <a href="mailto:ifonseca@madisoncollege.edu">
+                    Izabella Fonseca
+                </a>
+            </p>
         </address>
     </footer>
-</body>
 
+</body>
 </html>

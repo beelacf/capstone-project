@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for, flash
 import os
 from dotenv import load_dotenv
 import sqlite3
@@ -30,7 +30,7 @@ def home():
 
     conn = get_database()
     anime_cards = conn.execute("SELECT * FROM anime WHERE rating IS NOT NULL " 
-                         "ORDER BY rating DESC LIMIT 16").fetchall()
+                         "ORDER BY rating DESC LIMIT 12").fetchall()
     conn.close()
 
     return render_template('index.html', anime_cards=anime_cards)
@@ -177,6 +177,31 @@ def view_library(library_id):
 
     return render_template('library.html', library=library, anime_list=anime_list)
 
+@app.route('/library/create', methods=['POST'])
+def create_library_dashboad():
+
+    user_id = session.get('user_id')
+
+    if not user_id:
+        return redirect(url_for('login'))
+
+    name = request.form.get('name', '').strip()
+
+    if not name:
+        flash("Please enter a library name.")
+        return redirect(url_for('dashboard'))
+
+    conn = get_database()
+
+    try:
+        create_library(conn, user_id, name)
+        conn.commit()
+    except ValueError:
+        flash("You already have a library with that name.")
+    finally:
+        conn.close()
+
+    return redirect(url_for('dashboard'))
 
 @app.route('/logout', methods=['POST'])
 def logout():
@@ -217,7 +242,7 @@ def anime():
 def add_anime():
     user_id = session.get('user_id')
     if not user_id:
-        return "Unauthorized", 401
+        flash("Must be signed in to add anime to library!")
 
     mal_id = request.form.get('mal_id', type=int)
     library_id = request.form.get('library_id', type=int)

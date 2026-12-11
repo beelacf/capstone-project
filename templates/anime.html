@@ -40,15 +40,22 @@
                 <div class="anime-card">
                     <button class="add-btn" type="button"
                             onclick="openModal({{ anime['mal_id'] }})">+</button>
-                    {% if anime['image_url'] %}
-                        <img src="{{ anime['image_url'] }}"
-                             alt="{{ anime['title'] }} poster">
-                    {% endif %}
-                    <h3>{{ anime['title_eng'] or anime['title'] }}</h3>
-                    <p>Rating: {{ anime['rating'] or 'Not rated' }}</p>
-                    <p>Episodes: {{ anime['episodes'] or 'Unknown' }}</p>
-                    <p>Release Year: {{ anime['release_year'] or 'Unknown' }}</p>
+                            
+                    <div class="anime-details"
+                        data-title="{{ anime['title_eng'] or anime['title'] }}"
+                        data-description="{{ anime['description'] or 'No description available.' }}"
+                        onclick="openDescription(this)">
+                        {% if anime['image_url'] %}
+                            <img src="{{ anime['image_url'] }}" alt="{{ anime['title'] }} poster">
+                        {% endif %}
+                        <h3>{{ anime['title_eng'] or anime['title'] }}</h3>
+                    </div>
+
+                    <p><b>Rating:</b> {{ anime['rating'] or 'Not rated' }}</p>
+                    <p><b>Episodes:</b> {{ anime['episodes'] or 'Unknown' }}</p>
+                    <p><b>Release Year:</b> {{ anime['release_year'] or 'Unknown' }}</p>
                 </div>
+                
             {% endfor %}
         </section>
 
@@ -86,7 +93,15 @@
                 <button type="submit">Add</button>
                 <button type="button" onclick="modal.close()">Cancel</button>
             </form>
-</dialog>
+        </dialog>
+        <dialog id="description-modal">
+            <h2 id="description-title"></h2>
+            <p id="description-text"></p>
+
+            <button type="button" onclick="descriptionModal.close()">
+                Close
+            </button>
+        </dialog>
 
     </main>
 
@@ -100,6 +115,13 @@
     <script>
     const modal = document.getElementById("modal");
     const form = document.getElementById("add-form");
+    const descriptionModal = document.getElementById("description-modal");
+
+    function openDescription(card) {
+        document.getElementById("description-title").textContent = card.dataset.title;
+        document.getElementById("description-text").textContent = card.dataset.description;
+        descriptionModal.showModal();
+    }
 
     function openModal(id) {
         form.reset();
@@ -116,6 +138,12 @@
             method: "POST",
             body: data
         });
+
+        if (response.status === 401) {
+            const result = await response.json();
+            window.location.href = result.login_url;
+            return;
+        }
 
         if (response.ok) {
             modal.close();

@@ -1,13 +1,14 @@
+
 /*
-    Author: Izabella fonseca
-    Date: 11/18/2024
+    Author: Izabella Fonseca
+    Date: 12/08/2026
 */
 
 main {
     background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
     color: #333;
     font-family: sans-serif;
-    padding-bottom: 10px;
+    padding: 20px 0;
 }
 
 #logo {
@@ -17,92 +18,120 @@ main {
 
 .hero {
     text-align: center;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
-    color: #c82e6492;
+    padding: 55px 20px;
+    background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
+    color: #a3156e;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #a3156e;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.hero p {
+    max-width: 750px;
+    width: 90%;
+    margin: 0 auto 25px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #444;
+    text-shadow: none;
 }
 
 .anime-heading {
     text-align: center;
     font-size: 1.8rem;
-    color: #c82e6492;
-    margin-top: 30px;
-    margin-bottom: 10px;
+    color: #a3156e;
+    margin-top: 0;
+    margin-bottom: 20px;
     font-weight: bold;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .anime-description {
     text-align: center;
     font-size: 1rem;
     color: #333;
-    margin-bottom: 30px;
-    max-width: 700px;
+    margin-bottom: 20px;
+    max-width: 750px;
     margin-left: auto;
     margin-right: auto;
-    line-height: 1.6;
-    font-style: italic;
+    line-height: 1.7;
 }
 
-.featured-events {
+.anime-section {
     text-align: center;
     background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
-    padding: 20px;
-    border-radius: 10px;
+    padding: 30px;
+    border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    margin: 20px auto;
-    max-width: 800px;
-    overflow: hidden;
+    margin: 30px auto;
+    max-width: 950px;
+    box-sizing: border-box;
 }
 
-.featured-events h2 {
-    color: #bb2ec8;
-    margin-bottom: 20px;
+/* Hero and closing buttons */
+.hero-button {
+    display: inline-block;
+    background: #bb2ec8;
+    color: white;
+    text-decoration: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
 }
 
+.hero-button:hover {
+    background: #8a1f94;
+    transform: translateY(-3px);
+}
 
-.event-slider {
+.features-container {
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
-    animation: slide 15s linear infinite;
-    width: fit-content; 
+    margin-top: 25px;
 }
 
-.event-card {
-    flex: 0 0 auto;
-    width: 250px;
-    background: linear-gradient(145deg, #f5e8ec, #d4e5ee);
-    padding: 15px;
+.feature-card {
+    flex: 1 1 220px;
+    max-width: 270px;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    border: 1px solid #d4a373;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
+    background: linear-gradient(to bottom, #f5e8ec, #e7f0fa);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.event-card h3 {
-    color: #693012;
-    margin-bottom: 5px;
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
-.event-card p {
-    font-size: 0.9rem;
-    color: #333;
-    margin: 5px 0;
+.feature-card h3 {
+    color: #a3156e;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 12px;
 }
 
-@keyframes slide {
-    0% {
-        transform: translateX(100%);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
+.feature-card p {
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
 }
 
-.event-slider {
-    animation: slide 20s linear infinite;
-}
-
-.event-slider:hover {
-    animation-play-state: paused;
+.anime-table {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
 }
 
 .anime-grid {
@@ -148,7 +177,6 @@ main {
     text-align: center;
     overflow-wrap: anywhere;
 }
-
 
 .rating {
     font-size: 0.9rem;
@@ -207,3 +235,35 @@ footer {
     clear: both;
 }
 
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .anime-section {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .anime-heading {
+        font-size: 1.5rem;
+    }
+
+    .features-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .anime-table {
+        padding: 0 12px;
+    }
+}

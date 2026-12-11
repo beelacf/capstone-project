@@ -120,3 +120,17 @@ footer {
     text-align: center;
     margin-top: 40px;
 }
+
+.empty-note {
+    grid-column: 1 / -1;
+    max-width: 520px;
+    margin: 20px auto;
+    padding: 40px 30px;
+    border-radius: 15px;
+    background: #ffffffb8;
+    border: 1px dashed #d9bfd0;
+    box-shadow: 0 4px 10px #b9a4b033;
+    color: #765f68;
+    font-size: 1.05rem;
+    text-align: center;
+}
