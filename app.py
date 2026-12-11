@@ -231,7 +231,7 @@ def anime():
 
     return render_template('anime.html', anime_results=anime_results, search_query=search_query, libraries=libraries)
 
-@app.post('/add_anime')
+@app.route('/add_anime', methods=['POST'])
 def add_anime():
     user_id = session.get('user_id')
     if not user_id:
@@ -251,7 +251,7 @@ def add_anime():
 
     return "Success"
 
-@app.post('/remove_anime')
+@app.route('/remove_anime', methods=['POST')
 def remove_anime():
 
     user_id = session.get('user_id')
